@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -13,8 +13,6 @@ async function bootstrap() {
       transform: true, // преобразует types
     }),
   );
-
-  
 
   const config = new DocumentBuilder()
     .setTitle('OX Group API')
