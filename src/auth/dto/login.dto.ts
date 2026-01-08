@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class LoginDto {
   @ApiProperty({ example: 'user@example.com' })
-  @IsEmail()
+  // @IsEmail()
+  @IsString()
   email: string;
 }

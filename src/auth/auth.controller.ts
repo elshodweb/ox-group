@@ -12,6 +12,8 @@ export class AuthController {
   @Post('login')
   @ApiOperation({ summary: 'Login and get OTP' })
   async login(@Body() loginDto: LoginDto) {
+    console.log(loginDto,'loginDto::');
+    
     return this.authService.login(loginDto);
   }
 

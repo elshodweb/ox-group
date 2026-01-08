@@ -14,11 +14,12 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const { email } = loginDto;
-
+    
     // Create user if not exists
     let user = await this.prisma.user.findUnique({
       where: { email },
     });
+    console.log(123123);
 
     if (!user) {
       user = await this.prisma.user.create({
@@ -28,7 +29,7 @@ export class AuthService {
         },
       });
     }
-
+    
     // Generate OTP (6 digits)
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
